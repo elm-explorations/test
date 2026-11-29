@@ -35,6 +35,9 @@
 
 ### Bugfixes
 
+* `Selector.exactClassName` now also matches the `class` attribute (like
+  `Selector.class` and `Selector.classes` do), not only the `className`
+  property.
 * [#256](https://github.com/elm-explorations/test/pull/256): Nested `Test.only`
   aren't ignored anymore.
 * [#137](https://github.com/elm-explorations/test/issues/137): `Selector.text`

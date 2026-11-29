@@ -17,6 +17,7 @@ type Selector
     = All (List Selector)
     | Classes (List String)
     | Class String
+    | ExactClassName String
     | Attribute { name : String, value : String }
     | BoolAttribute { name : String, value : Bool }
     | Style { key : String, value : String }
@@ -45,6 +46,9 @@ selectorToString criteria =
 
         Class class ->
             "class " ++ quoteString class
+
+        ExactClassName className ->
+            "exact class " ++ quoteString className
 
         Attribute { name, value } ->
             "attribute "
@@ -113,6 +117,9 @@ matches selector node =
 
         Class class ->
             ElmHtmlQuery.hasClasses [ class ] node
+
+        ExactClassName className ->
+            ElmHtmlQuery.hasExactClassName className node
 
         Attribute { name, value } ->
             ElmHtmlQuery.hasAttribute name value node

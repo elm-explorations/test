@@ -133,7 +133,7 @@ to matching the entire class attribute exactly.
 -}
 exactClassName : String -> Selector
 exactClassName =
-    namedAttr "className"
+    ExactClassName
 
 
 {-| Matches elements that have the given `id` attribute.
