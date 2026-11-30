@@ -20,6 +20,21 @@ all =
         , lazyTests
         , testHas
         , testHasNot
+        , test "exactClassName matches the class attribute" <|
+            \() ->
+                div [ Attr.attribute "class" "btn btn-large" ] []
+                    |> Query.fromHtml
+                    |> Query.has [ exactClassName "btn btn-large" ]
+        , test "exactClassName matches the className property" <|
+            \() ->
+                div [ Attr.property "className" (Encode.string "btn btn-large") ] []
+                    |> Query.fromHtml
+                    |> Query.has [ exactClassName "btn btn-large" ]
+        , test "exactClassName needs the whole class string" <|
+            \() ->
+                div [ Attr.attribute "class" "btn btn-large" ] []
+                    |> Query.fromHtml
+                    |> Query.hasNot [ exactClassName "btn" ]
         , test "lazy nodes inside of keyed nodes are instantiated" <|
             \() ->
                 Keyed.node "div"

@@ -1,7 +1,7 @@
 module Test.Html.Internal.ElmHtml.Query exposing
     ( findAll
     , getChildren
-    , hasTag, hasClasses, hasAttribute, hasBoolAttribute, hasStyle
+    , hasTag, hasClasses, hasExactClassName, hasAttribute, hasBoolAttribute, hasStyle
     , containsText
     , existsDescendant
     )
@@ -12,7 +12,7 @@ Lower-level than `Test.Html.Selector`.
 
 @docs findAll
 @docs getChildren
-@docs hasTag, hasClasses, hasAttribute, hasBoolAttribute, hasStyle
+@docs hasTag, hasClasses, hasExactClassName, hasAttribute, hasBoolAttribute, hasStyle
 @docs containsText
 
 -}
@@ -115,6 +115,16 @@ hasClasses classList node =
             False
 
 
+hasExactClassName : String -> ElmHtml msg -> Bool
+hasExactClassName className node =
+    case factsOf node of
+        Just facts ->
+            classString facts == Just className
+
+        Nothing ->
+            False
+
+
 hasAttribute : String -> String -> ElmHtml msg -> Bool
 hasAttribute name value node =
     case factsOf node of
@@ -163,11 +173,18 @@ factsOf node =
 
 classnames : Facts msg -> List String
 classnames facts =
-    (case
+    classString facts
+        |> Maybe.withDefault ""
+        |> String.split " "
+
+
+classString : Facts msg -> Maybe String
+classString facts =
+    case
         ( Dict.get "class" facts.stringAttributes
         , Dict.get "className" facts.stringAttributes
         )
-     of
+    of
         ( Just _, Just _ ) ->
             -- If you use both the `class` attribute and the `className` property at the same time,
             -- it’s undefined which classes you end up with. It depends on which order they are specified,
@@ -179,18 +196,16 @@ classnames facts =
             --
             -- If we ever reach this code, silently claim that there are no classes (that no classes match
             -- the node).
-            ""
+            Just ""
 
         ( Just class, Nothing ) ->
-            class
+            Just class
 
         ( Nothing, Just className ) ->
-            className
+            Just className
 
         ( Nothing, Nothing ) ->
-            ""
-    )
-        |> String.split " "
+            Nothing
 
 
 containsAll : List a -> List a -> Bool
