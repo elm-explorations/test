@@ -48,6 +48,9 @@
   no longer turns a failure from an earlier step in the query chain (e.g. a
   `Query.find` that matched nothing) into a pass. `hasNot` now only inverts
   its own selector check.
+* [#23](https://github.com/elm-explorations/test/issues/23): `Expect.equal`
+  and `Expect.notEqual` no longer mistake a custom type variant named
+  `Infinity` for a `Float` and fail with "Do not use Expect.equal with floats".
 
 ### Other
 

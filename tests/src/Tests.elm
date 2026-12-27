@@ -202,8 +202,24 @@ expectationTests =
                     1.41
                         |> Expect.equal 1.41
                         |> expectToFail
+            , test "fails when equating two infinite floats" <|
+                \_ ->
+                    (1 / 0)
+                        |> Expect.equal (1 / 0)
+                        |> expectToFail
             , test "succeeds when equating two ints" <|
                 \_ -> 141 |> Expect.equal 141
+            , test "succeeds when equating a custom type variant named Infinity (see #23)" <|
+                \_ -> Infinity |> Expect.equal Infinity
+            ]
+        , describe "Expect.notEqual"
+            [ test "fails when comparing two infinite floats" <|
+                \_ ->
+                    (1 / 0)
+                        |> Expect.notEqual (-1 / 0)
+                        |> expectToFail
+            , test "succeeds when comparing a custom type variant named Infinity with another variant (see #23)" <|
+                \_ -> Infinity |> Expect.notEqual Finite
             ]
 
         -- , describe "Expect.equal on unicode strings should show pretty output"
@@ -219,6 +235,14 @@ expectationTests =
         --         \_ -> "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque in scelerisque arcu. Curabitur cursus efficitur turpis sed porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc eu cursus ex. Proin accumsan quam quis dui semper finibus. Nunc vel nibh at tellus finibus rhoncus eu eget dolor. Sed eget neque ut lorem imperdiet fermentum. 😻 Morbi iaculis ante euismod, vulputate velit ut, varius velit. Nulla tempus dapibus mattis. In tempus, nisi a porta lobortis, nulla lacus iaculis quam, vel euismod magna risus at tortor. Integer porta urna odio. Nulla pellentesque dictum maximus. Donec auctor urna nec tortor imperdiet varius." |> Expect.equal "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque in scelerisque arcu. Curabitur cursus efficitur turpis sed porttitor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc eu cursus ex. Proin accumsan quam quis dui semper finibus. Nunc vel nibh at tellus finibus rhoncus eu eget dolor. Sed eget neque ut lorem imperdiet fermentum. Morbi iaculis ante euismod, vulputate velit ut, varius velit. Nulla tempus dapibus mattis. In tempus, nisi a porta lobortis, nulla lacus iaculis quam, vel euismod magna risus at tortor. Integer porta urna odio. Nulla pellentesque dictum maximus. Donec auctor urna nec tortor imperdiet varius."
         --     ]
         ]
+
+
+{-| `Debug.toString` renders `Infinity` the same way as it renders the `Float`
+`1 / 0`, which used to make `Expect.equal` reject it as a float.
+-}
+type Magnitude
+    = Infinity
+    | Finite
 
 
 regressions : Test
