@@ -1,5 +1,6 @@
-module Test.Internal exposing (Test(..), blankDescriptionFailure, duplicatedName, failNow, toString)
+module Test.Internal exposing (Test(..), blankDescriptionFailure, duplicatedName, failNow, isNumber, toString)
 
+import Elm.Kernel.Test
 import Random
 import Set exposing (Set)
 import Test.Expectation exposing (Expectation)
@@ -89,3 +90,14 @@ duplicatedName tests =
 toString : a -> String
 toString =
     Elm.Kernel.Debug.toString
+
+
+{-| Is the value a JavaScript number (an `Int` or a `Float`)?
+
+`toString` alone can't tell a `Float` infinity apart from a custom type
+variant named `Infinity`: both are rendered as `"Infinity"`.
+
+-}
+isNumber : a -> Bool
+isNumber =
+    Elm.Kernel.Test.isNumber

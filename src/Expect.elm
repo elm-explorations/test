@@ -802,10 +802,18 @@ equateWith reason comparison b a =
                     False
 
         isFloat x =
-            isJust (String.toFloat x) && not (isJust (String.toInt x))
+            let
+                string =
+                    Internal.toString x
+            in
+            -- `Internal.isNumber` stops a custom type variant named `Infinity`
+            -- from being mistaken for a `Float`, since it also renders as "Infinity".
+            Internal.isNumber x
+                && isJust (String.toFloat string)
+                && not (isJust (String.toInt string))
 
         usesFloats =
-            isFloat (Internal.toString a) || isFloat (Internal.toString b)
+            isFloat a || isFloat b
     in
     if usesFloats then
         if String.contains reason "not" then
